@@ -1,0 +1,83 @@
+.deadline-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  width: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.deadline-track {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 18px;
+  background-color: #d1d5db;
+  border-radius: 4px;
+}
+
+.deadline-progress {
+  position: relative;
+  height: 100%;
+  background-color: #e51d46;
+  border-radius: 4px;
+  animation: deadline 8s linear infinite;
+}
+
+.programmer {
+  position: absolute;
+  right: 0;
+  bottom: 18px;
+  width: 75px;
+  height: 65px;
+}
+
+.reaper {
+  position: absolute;
+  right: -3px;
+  bottom: 14px;
+  width: 65px;
+  height: 58px;
+}
+
+.deadline-text {
+  margin-top: 25px;
+  color: #b51838;
+  font-size: 14px;
+  font-weight: 600;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes deadline {
+  from {
+    width: 3%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deadline-progress {
+    animation: none;
+    width: 50%;
+  }
+
+  .deadline-text {
+    animation: none;
+  }
+}
