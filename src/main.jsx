@@ -5,15 +5,45 @@ import App from "./App.jsx";
 import { RouterProvider } from "react-router/dom";
 import { createBrowserRouter } from "react-router";
 import { StrictMode, lazy } from "react";
+import AuthProvider from "./context/AuthProvider";
+import ProtectedRoute from "./component/ProtectedRoute.jsx";
 
 const ArticlesPage = lazy(() => import("./page/ArticlesPage.jsx"));
 const ArticlePage = lazy(() => import("./page/ArticlePage.jsx"));
+const SignUpPage = lazy(() => import("./page/SignUpPage.jsx"));
+const SignInPage = lazy(() => import("./page/SignInPage.jsx"));
+const ProfilePage = lazy(() => import("./page/ProfilePage.jsx"));
+const SettingsPage = lazy(() => import("./page/SettingsPage.jsx"));
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
     children: [
+      {
+        path: "profile",
+        element: (
+          <ProtectedRoute>
+            <ProfilePage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "settings",
+        element: (
+          <ProtectedRoute>
+            <SettingsPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "sign-up",
+        element: <SignUpPage />,
+      },
+      {
+        path: "sign-in",
+        element: <SignInPage />,
+      },
       {
         index: true,
         element: <ArticlesPage />,
@@ -31,6 +61,8 @@ const router = createBrowserRouter([
 ]);
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 );
