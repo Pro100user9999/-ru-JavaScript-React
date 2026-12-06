@@ -8,12 +8,32 @@ import { StrictMode, lazy } from "react";
 
 const ArticlesPage = lazy(() => import("./page/ArticlesPage.jsx"));
 const ArticlePage = lazy(() => import("./page/ArticlePage.jsx"));
+const SignUpPage = lazy(() => import("./page/SignUpPage.jsx"));
+const SignInPage = lazy(() => import("./page/SignInPage.jsx"));
+const SettingsPage = lazy(() => import("./page/SettingsPage.jsx"));
+const ProfilePage = lazy(() => import("./page/ProfilePage.jsx"));
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
     children: [
+      {
+        path: "/profile",
+        element: <ProfilePage />,
+      },
+      {
+        path: "/sign-in",
+        element: <SignInPage />,
+      },
+      {
+        path: "/sign-up",
+        element: <SignUpPage />,
+      },
+      {
+        path: "/settings",
+        element: <SettingsPage />,
+      },
       {
         index: true,
         element: <ArticlesPage />,
