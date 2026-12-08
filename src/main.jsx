@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import { RouterProvider } from "react-router/dom";
 import { createBrowserRouter } from "react-router";
 import { StrictMode, lazy } from "react";
+import PrivateRouter from "./component/PrivateRouter.jsx";
 
 const ArticlesPage = lazy(() => import("./page/ArticlesPage.jsx"));
 const ArticlePage = lazy(() => import("./page/ArticlePage.jsx"));
@@ -19,10 +20,6 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       {
-        path: "/profile",
-        element: <ProfilePage />,
-      },
-      {
         path: "/sign-in",
         element: <SignInPage />,
       },
@@ -31,8 +28,17 @@ const router = createBrowserRouter([
         element: <SignUpPage />,
       },
       {
-        path: "/settings",
-        element: <SettingsPage />,
+        element: <PrivateRouter />,
+        children: [
+          {
+            path: "/profile",
+            element: <ProfilePage />,
+          },
+          {
+            path: "/settings",
+            element: <SettingsPage />,
+          },
+        ],
       },
       {
         index: true,
