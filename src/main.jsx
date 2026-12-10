@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import { RouterProvider } from "react-router/dom";
 import { createBrowserRouter } from "react-router";
 import { StrictMode, lazy } from "react";
+import PrivateRouter from "./component/PrivateRouter.jsx";
 
 const ArticlesPage = lazy(() => import("./page/ArticlesPage.jsx"));
 const ArticlePage = lazy(() => import("./page/ArticlePage.jsx"));
@@ -12,16 +13,14 @@ const SignUpPage = lazy(() => import("./page/SignUpPage.jsx"));
 const SignInPage = lazy(() => import("./page/SignInPage.jsx"));
 const SettingsPage = lazy(() => import("./page/SettingsPage.jsx"));
 const ProfilePage = lazy(() => import("./page/ProfilePage.jsx"));
+const NewArticlePage = lazy(() => import("./page/NewArticlePage.jsx"));
+const ArticleEditingPage = lazy(() => import("./page/ArticleEditingPage.jsx"));
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
     children: [
-      {
-        path: "/profile",
-        element: <ProfilePage />,
-      },
       {
         path: "/sign-in",
         element: <SignInPage />,
@@ -31,8 +30,25 @@ const router = createBrowserRouter([
         element: <SignUpPage />,
       },
       {
-        path: "/settings",
-        element: <SettingsPage />,
+        element: <PrivateRouter />,
+        children: [
+          {
+            path: "/new-article",
+            element: <NewArticlePage />,
+          },
+          {
+            path: "/articles/:slug/edit",
+            element: <ArticleEditingPage />,
+          },
+          {
+            path: "/profile",
+            element: <ProfilePage />,
+          },
+          {
+            path: "/settings",
+            element: <SettingsPage />,
+          },
+        ],
       },
       {
         index: true,

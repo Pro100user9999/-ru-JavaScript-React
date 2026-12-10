@@ -1,14 +1,46 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import Markdown from "react-markdown";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import Loader from "../loaders/Loader.jsx";
+import ConfirmationModal from "../component/modal/ConfirmationModal.jsx";
+import { useContext } from "react";
+import { UserContext } from "../context/UserContext";
 
 function ArticlePage() {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const [article, setArticle] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const { user } = useContext(UserContext);
+  const isAuthor = Boolean(user && user.username === article?.author?.username);
+
+  async function handleDelete() {
+    const token = localStorage.getItem("token");
+    try {
+      setIsDeleting(true);
+      const response = await fetch(
+        `https://realworld.habsida.net/api/articles/${encodeURIComponent(slug)}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Token ${token}`,
+          },
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error(`Не удалось удалить статью: ${response.status}`);
+      }
+      navigate("/articles");
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setIsDeleting(false);
+    }
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -92,6 +124,7 @@ function ArticlePage() {
                 <Markdown>{article.body}</Markdown>
               </div>
             )}
+
             {article.tagList.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {article.tagList.map((tag) => (
@@ -104,6 +137,7 @@ function ArticlePage() {
                 ))}
               </div>
             )}
+
             <div className="mt-6 flex items-center justify-center gap-4">
               <div className="text-sm font-medium text-[#5cb85c]">
                 {article.author.username}
@@ -118,6 +152,22 @@ function ArticlePage() {
                   })}
                 </time>
               </div>
+              {isAuthor && (
+                <div className="flex items-center gap-3">
+                  <Link
+                    to={`/articles/${article.slug}/edit`}
+                    className="text-sm text-[#61BB61] hover:text-green-900 px-3 py-2 rounded-lg border-2 border-[#61BB61]/75"
+                  >
+                    Edit
+                  </Link>
+                  <div className="text-sm text-red-600 hover:text-red-900 px-3 py-2 rounded-lg border-2 border-red-500/75">
+                    <ConfirmationModal
+                      onConfirm={handleDelete}
+                      disabled={isDeleting}
+                    />
+                  </div>
+                </div>
+              )}
               <button
                 type="button"
                 disabled

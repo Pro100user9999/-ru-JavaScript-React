@@ -45,6 +45,12 @@ function App() {
             {user ? (
               <>
                 <Link
+                  to="/new-article"
+                  className="text-sm text-gray-600 hover:text-gray-900"
+                >
+                  New Article
+                </Link>
+                <Link
                   to="/profile"
                   className="text-sm text-gray-600 hover:text-gray-900"
                 >
