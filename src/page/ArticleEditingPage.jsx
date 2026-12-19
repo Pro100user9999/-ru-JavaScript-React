@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router";
+import { getLoadArticle } from "../service/ArticlesApi";
 
 function ArticleEditingPage() {
   const navigate = useNavigate();
@@ -22,20 +23,7 @@ function ArticleEditingPage() {
   useEffect(() => {
     async function loadArticle() {
       try {
-        const response = await fetch(
-          `https://realworld.habsida.net/api/articles/${encodeURIComponent(slug)}`,
-        );
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(`Ошибка загрузки статьи: ${response.status}`);
-        }
-
-        reset({
-          title: result.article.title,
-          description: result.article.description,
-          body: result.article.body,
-        });
+        await getLoadArticle(slug, reset);
       } catch (error) {
         setError("root.server", {
           type: "server",

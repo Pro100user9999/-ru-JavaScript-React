@@ -42,3 +42,32 @@ export async function getHandleLiked(slug) {
   const result = await response.json();
   return result.article;
 }
+
+export async function getArticles({ limit, offset, signal }) {
+  const response = await fetch(
+    `${ARTICLES_URL}?limit=${limit}&offset=${offset}`,
+    { signal },
+  );
+
+  if (!response.ok) {
+    throw new Error(`Не удалось загрузить статьи: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+export async function getLoadArticle(slug, reset) {
+  const response = await fetch(
+    `https://realworld.habsida.net/api/articles/${encodeURIComponent(slug)}`,
+  );
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(`Ошибка загрузки статьи: ${response.status}`);
+  }
+  reset({
+    title: result.article.title,
+    description: result.article.description,
+    body: result.article.body,
+  });
+}

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import Loader from "../loaders/Loader";
 import PopularTags from "../component/PopularTags";
 import { getHandleLiked } from "../service/ArticlesApi";
+import { getArticles } from "../service/ArticlesApi";
 
 const LIMIT = 3;
 function ArticlesPage() {
@@ -15,21 +16,21 @@ function ArticlesPage() {
   useEffect(() => {
     const controller = new AbortController();
     const offset = (page - 1) * LIMIT;
+
     async function loadArticles() {
       setIsLoading(true);
       setError(null);
+
       try {
-        const response = await fetch(
-          `https://realworld.habsida.net/api/articles?limit=${LIMIT}&offset=${offset}`,
-          { signal: controller.signal },
-        );
-        if (!response.ok) {
-          throw new Error(`Не удалось загрузить статьи: ${response.status}`);
-        }
-        const data = await response.json();
+        const { articles, articlesCount } = await getArticles({
+          limit: LIMIT,
+          offset,
+          signal: controller.signal,
+        });
+
         if (!controller.signal.aborted) {
-          setArticles(data.articles);
-          setArticlesCount(data.articlesCount);
+          setArticles(articles);
+          setArticlesCount(articlesCount);
         }
       } catch (error) {
         if (!controller.signal.aborted) {
@@ -41,6 +42,7 @@ function ArticlesPage() {
         }
       }
     }
+
     loadArticles();
 
     return () => controller.abort();
