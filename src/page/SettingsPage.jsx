@@ -2,6 +2,7 @@ import { useContext, useEffect } from "react";
 import { UserContext } from "../context/UserContext";
 import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
+import { getSettingsPage } from "../service/Authentification";
 
 function SettingsPage() {
   const { user, setUser } = useContext(UserContext);
@@ -43,20 +44,7 @@ function SettingsPage() {
       userData.password = data.password;
     }
     try {
-      const response = await fetch("https://realworld.habsida.net/api/user", {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Token ${token}`,
-        },
-        body: JSON.stringify({ user: userData }),
-      });
-
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(`Failed to update profile: ${response.status}`);
-      }
-      setUser(result.user);
+      await getSettingsPage(token, setUser, userData);
       navigate("/profile", { replace: true });
     } catch (error) {
       setError("root.server", {

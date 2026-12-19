@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { useContext } from "react";
 import { UserContext } from "../context/UserContext";
+import { getSingInSubmit } from "../service/Authentification";
 
 function SignInPage() {
   const navigate = useNavigate();
@@ -15,28 +16,7 @@ function SignInPage() {
 
   async function onSubmit(data) {
     try {
-      const response = await fetch(
-        "https://realworld.habsida.net/api/users/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            user: {
-              email: data.email,
-              password: data.password,
-            },
-          }),
-        },
-      );
-
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(`Ошибка входа: ${response.status}`);
-      }
-      setUser(result.user);
-      localStorage.setItem("token", result.user.token);
+      await getSingInSubmit(data, setUser);
       navigate("/articles", { replace: true });
     } catch (error) {
       setError("root.server", {

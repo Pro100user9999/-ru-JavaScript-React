@@ -15,12 +15,17 @@ const SettingsPage = lazy(() => import("./page/SettingsPage.jsx"));
 const ProfilePage = lazy(() => import("./page/ProfilePage.jsx"));
 const NewArticlePage = lazy(() => import("./page/NewArticlePage.jsx"));
 const ArticleEditingPage = lazy(() => import("./page/ArticleEditingPage.jsx"));
+const NotFound = lazy(() => import("./page/NotFound.jsx"));
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
     children: [
+      {
+        index: true,
+        element: <ArticlesPage />,
+      },
       {
         path: "/sign-in",
         element: <SignInPage />,
@@ -51,16 +56,16 @@ const router = createBrowserRouter([
         ],
       },
       {
-        index: true,
-        element: <ArticlesPage />,
-      },
-      {
         path: "articles",
         element: <ArticlesPage />,
       },
       {
         path: "articles/:slug",
         element: <ArticlePage />,
+      },
+      {
+        path: "*",
+        element: <NotFound />,
       },
     ],
   },

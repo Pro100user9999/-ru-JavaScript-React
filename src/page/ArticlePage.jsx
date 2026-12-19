@@ -6,6 +6,7 @@ import Loader from "../loaders/Loader.jsx";
 import ConfirmationModal from "../component/modal/ConfirmationModal.jsx";
 import { useContext } from "react";
 import { UserContext } from "../context/UserContext";
+import { deleteArticle, getArticle } from "../service/ArticlesApi.js";
 
 function ArticlePage() {
   const { slug } = useParams();
@@ -21,19 +22,7 @@ function ArticlePage() {
     const token = localStorage.getItem("token");
     try {
       setIsDeleting(true);
-      const response = await fetch(
-        `https://realworld.habsida.net/api/articles/${encodeURIComponent(slug)}`,
-        {
-          method: "DELETE",
-          headers: {
-            Authorization: `Token ${token}`,
-          },
-        },
-      );
-
-      if (!response.ok) {
-        throw new Error(`Не удалось удалить статью: ${response.status}`);
-      }
+      await deleteArticle(slug, token);
       navigate("/articles");
     } catch (error) {
       setError(error.message);
@@ -49,20 +38,10 @@ function ArticlePage() {
       setIsLoading(true);
       setError(null);
       setArticle(null);
-
       try {
-        const response = await fetch(
-          `https://realworld.habsida.net/api/articles/${encodeURIComponent(slug)}`,
-          { signal: controller.signal },
-        );
-
-        if (!response.ok) {
-          throw new Error(`Не удалось загрузить статью: ${response.status}`);
-        }
-
-        const data = await response.json();
+        const article = await getArticle(slug, { signal: controller.signal });
         if (!controller.signal.aborted) {
-          setArticle(data.article);
+          setArticle(article);
         }
       } catch (loadError) {
         if (!controller.signal.aborted) {
@@ -172,7 +151,7 @@ function ArticlePage() {
                 type="button"
                 disabled
                 title="Войдите, чтобы поставить лайк"
-                className="cursor-not-allowed rounded bg-[#5cb85c] px-3 py-2 text-sm text-white"
+                className="rounded bg-[#5cb85c] px-3 py-2 text-sm text-white"
               >
                 ♡ Favorite article {article.favoritesCount}
               </button>

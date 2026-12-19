@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import Loader from "../loaders/Loader";
 import PopularTags from "../component/PopularTags";
+import { getHandleLiked } from "../service/ArticlesApi";
 
 const LIMIT = 3;
 function ArticlesPage() {
@@ -59,6 +60,20 @@ function ArticlesPage() {
     (_, index) => startPage + index,
   );
 
+  async function handleLiked(slug) {
+    try {
+      const updatedArticle = await getHandleLiked(slug);
+
+      setArticles((currentArticles) =>
+        currentArticles.map((article) =>
+          article.slug === updatedArticle.slug ? updatedArticle : article,
+        ),
+      );
+    } catch (error) {
+      setError(error.message);
+    }
+  }
+
   return (
     <main>
       <section className="bg-[#5cb85c] px-4 py-10 text-center text-white">
@@ -99,11 +114,11 @@ function ArticlesPage() {
                   </div>
                   <button
                     type="button"
-                    disabled
-                    title="Войдите, чтобы поставить лайк"
-                    className="shrink-0 cursor-not-allowed rounded border border-[#5cb85c] px-3 py-1 text-[#5cb85c]"
+                    onClick={() => handleLiked(article.slug)}
+                    title="Поставить лайк"
+                    className="shrink-0 rounded border border-[#5cb85c] px-3 py-1 text-[#5cb85c]"
                   >
-                    ♡ {article.favoritesCount}
+                    {article.favorited ? "♥" : "♡"} {article.favoritesCount}
                   </button>
                 </div>
                 <h2 className="mt-3">
