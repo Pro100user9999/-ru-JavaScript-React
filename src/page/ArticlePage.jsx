@@ -6,7 +6,7 @@ import Loader from "../loaders/Loader.jsx";
 import ConfirmationModal from "../component/modal/ConfirmationModal.jsx";
 import { useContext } from "react";
 import { UserContext } from "../context/UserContext";
-import { deleteArticle, getArticle } from "../service/ArticlesApi.js";
+import { deleteArticle, ArticleById } from "../service/ArticlesApi.js";
 
 function ArticlePage() {
   const { slug } = useParams();
@@ -39,7 +39,7 @@ function ArticlePage() {
       setError(null);
       setArticle(null);
       try {
-        const article = await getArticle(slug, { signal: controller.signal });
+        const article = await ArticleById(slug, { signal: controller.signal });
         if (!controller.signal.aborted) {
           setArticle(article);
         }

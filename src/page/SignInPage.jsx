@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { useContext } from "react";
 import { UserContext } from "../context/UserContext";
-import { getSingInSubmit } from "../service/Authentification";
+import { singIn } from "../service/Authentification";
 
 function SignInPage() {
   const navigate = useNavigate();
@@ -16,7 +16,7 @@ function SignInPage() {
 
   async function onSubmit(data) {
     try {
-      await getSingInSubmit(data, setUser);
+      await singIn(data, setUser);
       navigate("/articles", { replace: true });
     } catch (error) {
       setError("root.server", {

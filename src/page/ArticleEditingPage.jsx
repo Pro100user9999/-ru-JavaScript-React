@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router";
-import { getLoadArticle } from "../service/ArticlesApi";
+import { updateArticle } from "../service/ArticlesApi";
 
 function ArticleEditingPage() {
   const navigate = useNavigate();
@@ -23,7 +23,7 @@ function ArticleEditingPage() {
   useEffect(() => {
     async function loadArticle() {
       try {
-        await getLoadArticle(slug, reset);
+        await updateArticle(slug, reset);
       } catch (error) {
         setError("root.server", {
           type: "server",

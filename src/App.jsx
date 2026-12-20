@@ -3,7 +3,7 @@ import "./App.css";
 import { Suspense, useState, useEffect } from "react";
 import Loader from "./loaders/Loader";
 import { UserContext } from "./context/UserContext";
-import { getRestoreUser } from "./service/Authentification";
+import { userById } from "./service/Authentification";
 import Header from "./component/Header";
 
 function App() {
@@ -16,7 +16,7 @@ function App() {
     }
 
     async function restoreUser() {
-      await getRestoreUser(token, setUser);
+      await userById(token, setUser);
     }
     restoreUser();
   }, []);

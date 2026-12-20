@@ -1,5 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
+import { createArticle } from "../service/ArticlesApi";
 
 function NewArticlePage() {
   const navigate = useNavigate();
@@ -19,29 +20,8 @@ function NewArticlePage() {
   async function onSubmit(data) {
     const token = localStorage.getItem("token");
     try {
-      const response = await fetch(
-        "https://realworld.habsida.net/api/articles",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Token ${token}`,
-          },
-          body: JSON.stringify({
-            article: {
-              title: data.title,
-              description: data.description,
-              body: data.body,
-            },
-          }),
-        },
-      );
-
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(`Ошибка создание статьи: ${response.status}`);
-      }
-      navigate(`/articles/${encodeURIComponent(result.article.slug)}`);
+      const article = await createArticle(token, data);
+      navigate(`/articles/${encodeURIComponent(article.slug)}`);
     } catch (error) {
       setError("root.server", {
         type: "server",

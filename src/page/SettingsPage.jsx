@@ -2,7 +2,7 @@ import { useContext, useEffect } from "react";
 import { UserContext } from "../context/UserContext";
 import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
-import { getSettingsPage } from "../service/Authentification";
+import { settings } from "../service/Authentification";
 
 function SettingsPage() {
   const { user, setUser } = useContext(UserContext);
@@ -44,7 +44,7 @@ function SettingsPage() {
       userData.password = data.password;
     }
     try {
-      await getSettingsPage(token, setUser, userData);
+      await settings(token, setUser, userData);
       navigate("/profile", { replace: true });
     } catch (error) {
       setError("root.server", {

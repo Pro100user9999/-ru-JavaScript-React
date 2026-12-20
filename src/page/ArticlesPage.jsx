@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import Loader from "../loaders/Loader";
 import PopularTags from "../component/PopularTags";
-import { getHandleLiked } from "../service/ArticlesApi";
-import { getArticles } from "../service/ArticlesApi";
+import { toggellikeds } from "../service/ArticlesApi";
+import { ArticlesPagination } from "../service/ArticlesApi";
 
 const LIMIT = 3;
 function ArticlesPage() {
@@ -12,6 +12,7 @@ function ArticlesPage() {
   const [error, setError] = useState(null);
   const [page, setPage] = useState(1);
   const [articlesCount, setArticlesCount] = useState(0);
+  const [likeError, setLikeError] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -22,7 +23,7 @@ function ArticlesPage() {
       setError(null);
 
       try {
-        const { articles, articlesCount } = await getArticles({
+        const { articles, articlesCount } = await ArticlesPagination({
           limit: LIMIT,
           offset,
           signal: controller.signal,
@@ -63,16 +64,17 @@ function ArticlesPage() {
   );
 
   async function handleLiked(slug) {
+    setLikeError(null);
     try {
-      const updatedArticle = await getHandleLiked(slug);
+      const updatedlikes = await toggellikeds(slug);
 
       setArticles((currentArticles) =>
         currentArticles.map((article) =>
-          article.slug === updatedArticle.slug ? updatedArticle : article,
+          article.slug === updatedlikes.slug ? updatedlikes : article,
         ),
       );
     } catch (error) {
-      setError(error.message);
+      setLikeError(error.message);
     }
   }
 
@@ -88,6 +90,11 @@ function ArticlesPage() {
         {error && (
           <p className="text-red-500" role="alert">
             {error}
+          </p>
+        )}
+        {likeError && (
+          <p className="text-red-500" role="alert">
+            {likeError}
           </p>
         )}
         {!isLoading && !error && articles.length === 0 && (
